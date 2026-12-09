@@ -557,12 +557,12 @@ export default function App() {
               </div>
 
               {/* Controls */}
-              <div className="flex w-full shrink-0 flex-wrap items-end justify-center gap-x-10 gap-y-3">
+              <div className="flex w-full shrink-0 flex-wrap items-end justify-center gap-x-6 gap-y-3">
                 <Button size="lg" className="w-44" onClick={toggleListening}>
                   {listening ? <Square /> : <Mic />}
                   {listening ? "Stop" : "Start listening"}
                 </Button>
-                <div className="flex w-64 flex-col gap-1.5">
+                <div className="flex w-64 flex-col gap-2">
                   <div className="flex items-baseline justify-between">
                     <Label htmlFor="sensitivity" className="text-base font-semibold text-foreground">
                       Sensitivity
@@ -595,7 +595,7 @@ export default function App() {
 
               {/* Calm Challenge */}
               <div className="flex w-full shrink-0 flex-col gap-3">
-                <div className="flex flex-col gap-1">
+                <div className="flex flex-col gap-2">
                   <h2 className="text-base font-semibold">Calm Challenge</h2>
                   <p className="text-sm text-muted-foreground max-sm:hidden [@media(max-height:760px)]:hidden">
                     Stay under the line until the time is up and the class
@@ -604,8 +604,8 @@ export default function App() {
                   </p>
                 </div>
 
-                <div className="flex flex-wrap items-end justify-center gap-3">
-                  <div className="flex flex-col items-start gap-1.5">
+                <div className="flex flex-wrap items-end justify-center gap-6">
+                  <div className="flex flex-col items-start gap-2">
                     <Label htmlFor="challenge-line">Stay under</Label>
                     <Select
                       value={lineSel}
@@ -624,7 +624,7 @@ export default function App() {
                     </Select>
                   </div>
 
-                  <div className="flex flex-col items-start gap-1.5">
+                  <div className="flex flex-col items-start gap-2">
                     <Label htmlFor="challenge-duration">For</Label>
                     <Select
                       value={durSel}
@@ -689,11 +689,11 @@ export default function App() {
             </CardContent>
 
             <CardFooter className="flex flex-col items-center gap-3 [@media(max-height:560px)]:hidden">
-              <div className="flex flex-wrap items-center justify-center gap-4 text-xs text-muted-foreground">
-                <span className="flex items-center gap-1.5">
+              <div className="flex flex-wrap items-center justify-center gap-6 text-xs text-muted-foreground">
+                <span className="flex items-center gap-2">
                   <Kbd>Space</Kbd> Start / stop listening
                 </span>
-                <span className="flex items-center gap-1.5">
+                <span className="flex items-center gap-2">
                   <Kbd>F</Kbd> Fullscreen
                 </span>
               </div>
