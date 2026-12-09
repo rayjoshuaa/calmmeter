@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react"
 import { Info, Maximize, Mic, Square, Trophy } from "lucide-react"
+import { toast } from "sonner"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -24,6 +25,7 @@ import {
 } from "@/components/ui/select"
 import { Separator } from "@/components/ui/separator"
 import { Slider } from "@/components/ui/slider"
+import { Toaster } from "@/components/ui/sonner"
 import {
   Tooltip,
   TooltipContent,
@@ -99,7 +101,6 @@ export default function App() {
   const [zone, setZone] = useState<Zone>("calm")
   const [levelPct, setLevelPct] = useState(0)
   const [sens, setSens] = useState<number>(initialSensitivity)
-  const [feedback, setFeedback] = useState("")
   const [announce, setAnnounce] = useState("")
   const [lineSel, setLineSel] = useState("40")
   const [durSel, setDurSel] = useState("3")
@@ -203,7 +204,9 @@ export default function App() {
           // excursions are forgiven (overMs also decays below).
           ch.elapsedMs = 0
           ch.overMs = 0
-          setFeedback("Too loud for too long — the challenge restarts.")
+          toast.warning("Too loud for too long — the challenge restarted.", {
+            duration: 6000,
+          })
           setAnnounce("Challenge reset — too loud for too long")
         }
       } else {
@@ -216,6 +219,7 @@ export default function App() {
         setChallengeComplete(true)
         setChallengeElapsedMs(ch.totalMs)
         setChallengePct(100)
+        toast.success("Challenge complete!", { duration: 5000 })
         setAnnounce("Challenge complete!")
         chime()
       } else {
@@ -254,10 +258,10 @@ export default function App() {
 
   const startListening = useCallback(async () => {
     if (listeningRef.current) return
-    setFeedback("")
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      setFeedback(
-        "This browser cannot use a microphone here. CalmMeter needs a secure (https) page and a browser with microphone support."
+      toast.error(
+        "Microphone blocked — allow mic access, then press Start listening again.",
+        { duration: 8000 }
       )
       return
     }
@@ -265,8 +269,9 @@ export default function App() {
     try {
       stream = await navigator.mediaDevices.getUserMedia({ audio: true })
     } catch {
-      setFeedback(
-        "Microphone blocked — allow mic access in the browser, then press Start listening again."
+      toast.error(
+        "Microphone blocked — allow mic access, then press Start listening again.",
+        { duration: 8000 }
       )
       return
     }
@@ -297,8 +302,9 @@ export default function App() {
       rafRef.current = requestAnimationFrame(loop)
     } catch {
       stream.getTracks().forEach((t) => t.stop())
-      setFeedback(
-        "Microphone blocked — allow mic access in the browser, then press Start listening again."
+      toast.error(
+        "Microphone blocked — allow mic access, then press Start listening again.",
+        { duration: 8000 }
       )
     }
   }, [loop])
@@ -340,7 +346,6 @@ export default function App() {
     setChallengeRunning(true)
     setChallengeElapsedMs(0)
     setChallengePct(0)
-    setFeedback("")
     setAnnounce("Challenge started")
   }, [lineSel, durSel])
 
@@ -586,10 +591,6 @@ export default function App() {
                 stored, or sent anywhere.
               </p>
 
-              <p className="flex min-h-5 w-full shrink-0 items-center justify-center text-center text-sm text-muted-foreground">
-                {feedback || "\u00A0"}
-              </p>
-
               <Separator />
 
               {/* Calm Challenge */}
@@ -710,6 +711,7 @@ export default function App() {
           . All rights reserved.
         </footer>
       </div>
+      <Toaster position="bottom-right" />
     </TooltipProvider>
   )
 }
