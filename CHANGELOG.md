@@ -1,0 +1,26 @@
+# Changelog
+
+## v1.0.0 — first release
+
+- The stage: a big friendly ball sits on a floor line and rises as the
+  room gets louder, moving through three zones — Calm (under 40%),
+  Lively (40–70%) and Too loud (over 70%) — with the status word and a
+  noise level readout on the stage.
+- Start listening / Stop button using the device microphone
+  (getUserMedia + Web Audio AnalyserNode). Sound is measured live on
+  the device; nothing is recorded, stored, or sent anywhere. A plain
+  message explains what to do if microphone access is blocked.
+- Sensitivity slider (0.5×–3×, default 1.5×), remembered in the
+  browser (localStorage `calmmeter_sensitivity`) — the only thing the
+  app saves.
+- Calm Challenge: keep the ball under a line ("Calm only" or "Calm + a
+  little lively") for 1, 2, 3, 5 or 10 minutes. A dashed challenge line
+  appears on the stage, with a progress readout and bar. Loud moments
+  under a second are forgiven; a second or more over the line restarts
+  the timer. Finishing plays the win chime and shows "Challenge
+  complete!".
+- Keyboard: Space starts/stops listening, F fullscreen. Tab title
+  follows the zone while listening. Screen-reader announcements for
+  listening and challenge events.
+- Built on the ClassTimer+ design template (shadcn/ui, neutral,
+  Geist), one screen, no card title block.

@@ -1,31 +1,42 @@
-# 🔊 CalmMeter
+# CalmMeter
 
-**The friendly classroom noise meter — your class can *see* its volume.**
+**A friendly noise meter — your class can see its volume.**
 
-A big friendly ball bounces higher as the classroom gets louder, drifting through three colour zones: calm green, lively amber, too-loud red. Add the **Calm Challenge** — keep the ball under the line for 3 minutes and the class wins — and "quiet down" stops being the teacher's job. The meter does it.
+"Quiet down" stops being the teacher's job. CalmMeter shows the class a big friendly ball that rises as the room gets louder, moving through three zones: Calm, Lively and Too loud. When the class can see its own volume, it corrects itself.
 
-🔗 **Live:** https://calmmeter.pages.dev *(link goes live on deployment)*
+🔗 **Use it here: https://calmmeter.pages.dev**
 
-## Why it's different
+![CalmMeter screenshot](docs/screenshot.png)
 
-- **A visual the whole class understands** — no numbers to argue with, just a ball and three zones
-- **Calm Challenge mode** — set a noise line and a duration (1–10 min); the class wins by staying under it. Brief cheers under one second are forgiven; a genuinely loud moment restarts the timer
-- **Adjustable sensitivity** — tune it once for your room and microphone; it remembers your setting
-- **Total privacy** — sound is measured live on the device. **Nothing is recorded, stored, or sent anywhere**, ever
-- **No sign-up, no ads** — one HTML file; just needs microphone permission and an https page
+## How to use it
 
-## How teachers use it
+1. **Press Start listening** — and allow the microphone when the browser asks. The ball wakes up and starts following the room.
+2. **Put it fullscreen** — press **F** or the fullscreen button, and place the screen where the whole class can see the ball during group work.
+3. **Watch the zones** — keep the ball down in the green Calm zone. Amber means Lively, red means Too loud. The number in the corner shows the noise level.
+4. **Too jumpy or too quiet?** Move the **Sensitivity** slider until normal working noise sits near the top of the green. CalmMeter remembers your setting on this device.
+5. **For quiet time, start a Calm Challenge** — choose a line ("Calm only" or "Calm + a little lively"), choose a time from 1 to 10 minutes, and press **Start challenge**. A dashed line appears on the stage. If the class keeps the ball under it until the time runs out, they win.
 
-1. Open CalmMeter on the classroom computer, press **Start listening**, allow the microphone
-2. Go fullscreen and let the class watch the ball during group work
-3. For quiet-work time, start a Calm Challenge: "Under the line for 3 minutes — go!"
+## What it does
 
-Perfect for group work, independent reading, library time, and exam conditions.
+- **A visual the whole class understands** — no numbers to argue with, just a ball and three zones.
+- **Calm Challenge** — stay under the line for the time you set and the class wins, with a chime and a trophy. Short cheers are forgiven: only a loud moment lasting a second or more restarts the timer.
+- **Adjustable sensitivity** — every classroom and microphone is different, so you tune it once for your room and it remembers.
+- **Big and calm** — made for the classroom screen and projector, with a status word (Calm, Lively, Too loud) the whole class can read from the back.
 
-## Tech
+## Good to know
 
-One self-contained `index.html` (HTML + CSS + vanilla JS, Web Audio API `AnalyserNode` for live level measurement). No build step, no dependencies. Hosted on Cloudflare Pages.
+- **Nothing is recorded.** Sound is measured live on this device. Nothing is recorded, stored, or sent anywhere. The only thing CalmMeter saves is your sensitivity setting, in your own browser.
+- **It needs microphone permission** — the browser will ask the first time you press Start listening. If you blocked it by mistake, allow the microphone for this site in your browser settings and press Start listening again.
+- **Free, no sign-up, no student accounts.** Everything runs in your browser.
+- **Works on** a classroom computer, projector, or tablet with a microphone. Press **Space** to start or stop listening, **F** for fullscreen.
 
-## Part of a teacher-tools family
+## Classroom ideas
 
-Built by [Ray Joshua](https://rayjoshuaa-portfolio.pages.dev) — ICT & Robotics Educator, Bangkok. Sibling tools: ClassTimer+, FairPick, GroupGrid, TeamPoints and more.
+- **Group work** — leave CalmMeter on the board and let groups monitor themselves.
+- **Independent reading and library time** — a Calm Challenge turns quiet time into a game the class plays together.
+- **Exam conditions** — a silent, visual reminder that needs no teacher voice at all.
+- **Transitions** — challenge the class to get ready for the next activity without the ball leaving the green.
+
+## Made by
+
+[Ray Joshua](https://rayjoshuaa-portfolio.pages.dev) — ICT & Robotics Educator, Bangkok. Part of a free teacher-tools family with [ClassTimer+](https://classtimer-plus.pages.dev), [FairPick](https://fair-pick.pages.dev) and [GroupGrid](https://groupgrid.pages.dev).
