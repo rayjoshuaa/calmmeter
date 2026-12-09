@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.0.1 — spacing and fit fixes
+
+- Clear space between the "Noise level" readout and the floor line.
+- The footer and keyboard hints now stay visible on shorter windows
+  (they were hiding too early, leaving a dead strip at the bottom).
+- No other changes.
+
 ## v1.0.0 — first release
 
 - The stage: a big friendly ball sits on a floor line and rises as the
