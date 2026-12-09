@@ -33,8 +33,8 @@ import {
 
 // The ball rests with its bottom edge on the floor line, FLOOR % up the
 // stage, and can rise TRAVEL of the stage height on top of that.
-const FLOOR = 10
-const TRAVEL = 0.68
+const FLOOR = 0
+const TRAVEL = 0.8
 const SENS_KEY = "calmmeter_sensitivity"
 
 type Zone = "calm" | "lively" | "loud"
@@ -416,7 +416,7 @@ export default function App() {
         <header className="flex w-full max-w-4xl shrink-0 flex-col items-center gap-1 text-center">
           <Badge variant="secondary">Teacher Tools</Badge>
           <h1 className="text-2xl font-bold tracking-tight">CalmMeter</h1>
-          <p className="max-w-xl text-xs text-muted-foreground [@media(max-height:720px)]:hidden">
+          <p className="max-w-xl text-xs text-muted-foreground [@media(max-height:760px)]:hidden">
             A friendly noise meter — your class can see its volume. Nothing is
             recorded.
           </p>
@@ -494,9 +494,10 @@ export default function App() {
             <CardContent className="flex min-h-0 flex-1 flex-col gap-3 overflow-hidden">
               {/* The stage */}
               <div
-                className="relative min-h-0 w-full flex-1 overflow-hidden rounded-xl border"
+                className="relative flex min-h-0 w-full flex-1 flex-col overflow-hidden rounded-xl border"
                 aria-label="Noise visualiser"
               >
+                <div className="relative min-h-0 flex-1">
                 <div className="absolute inset-x-0 top-0 h-[30%] bg-red-500/[0.07]" />
                 <div className="absolute inset-x-0 top-[30%] h-[30%] bg-amber-500/[0.07]" />
                 <div className="absolute inset-x-0 top-[60%] h-[40%] bg-emerald-500/[0.07]" />
@@ -511,7 +512,7 @@ export default function App() {
                 </span>
 
                 <p
-                  className={`absolute inset-x-0 top-4 text-center text-[clamp(1.5rem,5vmin,2.75rem)] leading-none font-bold tracking-tight transition-colors duration-300 ${statusColor}`}
+                  className={`absolute inset-x-0 top-4 text-center text-[clamp(1.25rem,5vmin,2.75rem)] leading-none font-bold tracking-tight transition-colors duration-300 ${statusColor}`}
                 >
                   {statusWord}
                 </p>
@@ -528,13 +529,8 @@ export default function App() {
                 )}
 
                 <div
-                  className="absolute inset-x-4 border-t-2 border-foreground/25"
-                  style={{ bottom: `${FLOOR}%` }}
-                />
-
-                <div
                   ref={ballRef}
-                  className={`absolute left-1/2 aspect-square h-[20%] max-h-24 min-h-8 -translate-x-1/2 rounded-full shadow-md ${ballColor} ${
+                  className={`absolute left-1/2 aspect-square h-[20%] max-h-24 min-h-6 -translate-x-1/2 rounded-full shadow-md ${ballColor} ${
                     reducedMotion ? "" : "transition-[bottom] duration-150 ease-out"
                   }`}
                   style={{ bottom: `${FLOOR}%` }}
@@ -542,9 +538,13 @@ export default function App() {
                   <div className="absolute top-[18%] left-[22%] size-[22%] rounded-full bg-white/50" />
                 </div>
 
-                <p className="absolute bottom-3 left-4 text-sm font-medium text-muted-foreground">
-                  Noise level: {listening ? `${levelPct}%` : "—"}
-                </p>
+                </div>
+
+                <div className="flex h-10 shrink-0 items-center border-t-2 border-foreground/25 bg-emerald-500/[0.07] px-4">
+                  <p className="text-sm font-medium text-muted-foreground">
+                    Noise level: {listening ? `${levelPct}%` : "—"}
+                  </p>
+                </div>
               </div>
 
               <div className="sr-only" aria-live="polite">
@@ -575,7 +575,7 @@ export default function App() {
                     onValueChange={onSensChange}
                     aria-label="Sensitivity"
                   />
-                  <p className="text-xs text-muted-foreground max-sm:hidden [@media(max-height:700px)]:hidden">
+                  <p className="text-xs text-muted-foreground max-sm:hidden [@media(max-height:760px)]:hidden">
                     Turn up if your room sounds quiet to the meter.
                   </p>
                 </div>
@@ -687,7 +687,7 @@ export default function App() {
               </div>
             </CardContent>
 
-            <CardFooter className="flex flex-col items-center gap-3 [@media(max-height:700px)]:hidden">
+            <CardFooter className="flex flex-col items-center gap-3 [@media(max-height:560px)]:hidden">
               <div className="flex flex-wrap items-center justify-center gap-4 text-xs text-muted-foreground">
                 <span className="flex items-center gap-1.5">
                   <Kbd>Space</Kbd> Start / stop listening
@@ -700,7 +700,7 @@ export default function App() {
           </Card>
         </main>
 
-        <footer className="shrink-0 pt-3 text-center text-xs text-muted-foreground [@media(max-height:700px)]:hidden">
+        <footer className="shrink-0 pt-3 text-center text-xs text-muted-foreground [@media(max-height:560px)]:hidden">
           © 2026{" "}
           <Button variant="link" size="sm" className="h-auto p-0 text-xs" asChild>
             <a href="https://rayjoshuaa-portfolio.pages.dev" target="_blank" rel="noopener noreferrer">
