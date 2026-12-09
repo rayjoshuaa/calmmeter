@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.0.2 — toasts for alerts
+
+- Alerts now appear as small pop-up messages in the bottom-right
+  corner that disappear on their own (Sonner), instead of the old
+  feedback line under the controls: microphone blocked, challenge
+  restarted by a loud moment, and challenge complete.
+- The freed space goes to the stage. Nothing else changes.
+
 ## v1.0.1 — spacing and fit fixes
 
 - Clear space between the "Noise level" readout and the floor line.

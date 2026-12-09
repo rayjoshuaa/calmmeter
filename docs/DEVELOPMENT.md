@@ -48,14 +48,22 @@ component source was hand-written or altered.
 - **Kbd** — the keyboard hints in the card footer and the How to use
   dialog
 - **Separator** — dividers inside the card and the How to use dialog
+- **Sonner** (`Toaster`, mounted bottom-right) — disappearing alert
+  toasts: microphone blocked (error, 8s), challenge restarted by a
+  loud moment (warning, 6s), challenge complete (success, 5s).
+  Routine events (listening started/stopped, zone changes) are never
+  toasted; screen-reader announcements still use the sr-only
+  aria-live region
 - Installed with the template set but not used by CalmMeter:
   ButtonGroup, Input, Switch, Toggle, ToggleGroup
 
 Layout is Tailwind utility classes only, mirroring ClassTimer+: the
 page shell is `h-svh` with the card filling the viewport height; the
-stage takes the flexible space (`flex-1 min-h-0`) and the controls,
-feedback line and Calm Challenge section are fixed-height blocks under
-it, so state changes never move the layout. There is no custom colour
+stage takes the flexible space (`flex-1 min-h-0`) and the controls
+and Calm Challenge section are fixed-height blocks under it, so
+state changes never move the layout. (v1.0.2 removed the old
+reserved feedback line; its space went to the stage and alerts moved
+to Sonner toasts.) There is no custom colour
 palette beyond the zone tints (emerald / amber / red at low opacity)
 and no glassmorphism: `src/index.css` is the shadcn-generated theme
 file (Geist font as shipped by the preset), unchanged from the
@@ -79,8 +87,7 @@ template.
   zone.
 - Stop (or unmount) cancels the loop, stops every media track and
   closes the AudioContext. If the microphone is blocked or missing,
-  the reserved feedback line explains how to allow it and the app
-  stays stopped.
+  an error toast explains how to allow it and the app stays stopped.
 - `prefers-reduced-motion`: the ball's movement transition is removed;
   the ball still tracks the level.
 
@@ -96,7 +103,7 @@ template.
 - Time only counts while the level is at or under the line. Time over
   the line accumulates separately: under 1 second in total is forgiven
   (and it decays while the room is calm again); at 1 second the
-  elapsed time resets to 0 and the feedback line says so.
+  elapsed time resets to 0 and a warning toast says so.
 - Reaching the goal ends the challenge: the status line shows
   "Challenge complete!" with a trophy icon, the win chime plays (the
   ClassTimer+ WebAudio helper), and a screen-reader announcement
@@ -144,4 +151,4 @@ exercised.
 
 ## Version
 
-v1.0.0 — see `CHANGELOG.md`.
+v1.0.2 — see `CHANGELOG.md`.
