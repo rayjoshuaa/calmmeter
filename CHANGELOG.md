@@ -1,5 +1,18 @@
 # Changelog
 
+## v1.0.3 — standard spacing pass
+
+- Spacing now follows the family standard everywhere: a control and
+  its label sit 8px apart, separate groups on a row sit 24px apart.
+- The Start listening button and the Sensitivity control are 24px
+  apart (was 40px); the Sensitivity label sits 8px above its slider
+  (was 6px).
+- In Calm Challenge, the labels sit 8px above their dropdowns (was
+  6px) and the dropdowns and the Start button sit 24px apart (was
+  12px). The keyboard hints in the footer use the same 8px / 24px
+  spacing.
+- Nothing else changes.
+
 ## v1.0.2 — toasts for alerts
 
 - Alerts now appear as small pop-up messages in the bottom-right
